@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Danh sách sinh viên{% endblock %} | Student Portal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap"><a class="brand" href="{{ url_for('index') }}">STUDENT PORTAL</a></div>
+  </header>
+  <main class="wrap">
+    {% if config.DEMO_MODE %}<p class="notice">Chế độ demo · Dữ liệu học phí giả lập</p>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

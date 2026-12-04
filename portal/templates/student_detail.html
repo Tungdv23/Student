@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Chi tiết sinh viên{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('index') }}">Quay lại danh sách</a>
+<h1>{{ student.full_name if student else "Chi tiết sinh viên" }}</h1>
+{% if error %}
+<p class="notice" role="alert">{{ error }}</p>
+{% else %}
+<div class="details">
+  <section class="panel card">
+    <h2>Thông tin sinh viên</h2>
+    <dl>
+      <dt>Mã sinh viên</dt><dd>{{ code or "Chưa ánh xạ" }}</dd>
+      <dt>ID học tập</dt><dd>{{ student.academic_id }}</dd>
+      <dt>Họ và tên</dt><dd>{{ student.full_name }}</dd>
+      <dt>Ngành học</dt><dd>{{ student.major }}</dd>
+    </dl>
+  </section>
+  <section class="panel card">
+    <h2>Thông tin học phí</h2>
+    {% if tuition %}
+    <dl>
+      <dt>Tổng học phí</dt><dd>{{ "{:,}".format(tuition.total).replace(",", ".") }} VNĐ</dd>
+      <dt>Đã đóng</dt><dd>{{ "{:,}".format(tuition.paid).replace(",", ".") }} VNĐ</dd>
+      <dt>Còn phải đóng</dt><dd>{{ "{:,}".format(tuition.remaining).replace(",", ".") }} VNĐ</dd>
+      <dt>Trạng thái học phí</dt>
+      <dd><span class="status {{ 'paid' if tuition.remaining == 0 else 'unpaid' }}">{{ 'Đã hoàn thành học phí' if tuition.remaining == 0 else 'Chưa hoàn thành học phí' }}</span></dd>
+    </dl>
+    {% else %}
+    <p class="notice" role="status">{{ finance_error }}</p>
+    {% endif %}
+  </section>
+</div>
+{% endif %}
+{% endblock %}

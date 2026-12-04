@@ -1,0 +1,4 @@
+__pycache__/
+.venv/
+student_mapping.json
+*.demo.sqlite3

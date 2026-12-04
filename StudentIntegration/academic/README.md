@@ -17,28 +17,34 @@ Giữ terminal chạy Flask trong lúc demo. Địa chỉ API trên cùng máy l
 
 ## Hợp đồng API
 
+### Mã sinh viên dùng chung với Finance demo
+
+Academic trả `academic_id` dạng số và `student_id` dạng chuỗi hoặc `null` khi chưa có mã. Hai đường dẫn `/api/students/1` và `/api/students/B24DCCC281` mở cùng hồ sơ seed. Finance dùng các mã seed tương ứng trong `finance/database/init.sql`. Finance có bản ghi học phí cho cả 10 mã seed. Cột khóa chính trong SQLite hiện có vẫn dùng số nguyên.
+
+
 Các lệnh GET dưới đây không cần body hoặc thông tin xác thực. Phản hồi có kiểu `application/json`.
 
 | Endpoint | Mã HTTP | Nội dung |
 | --- | --- | --- |
 | `GET /api/students` | 200 | Mảng đối tượng sinh viên, sắp xếp theo ID tăng dần |
 | `GET /api/students/<student_id>` | 200 | Đối tượng sinh viên tương ứng |
-| `GET /api/students/<student_id>` | 400 | `{"error":"student_id phải là số nguyên dương hợp lệ."}` |
+| `GET /api/students/<student_id>` | 400 | `{"error":"ID học tập hoặc mã sinh viên không hợp lệ."}` |
 | `GET /api/students/<student_id>` | 404 | `{"error":"Không tìm thấy sinh viên."}` |
 
-ID hợp lệ gồm các chữ số ASCII và có giá trị từ 1 đến 9223372036854775807. API chấp nhận số 0 ở đầu, ví dụ `001` tương ứng với `1`. Đường dẫn không tồn tại trả `404` với trường `error` và thông báo `Không tìm thấy đường dẫn.`
+ID học tập hợp lệ gồm các chữ số ASCII và có giá trị từ 1 đến 9223372036854775807. API chấp nhận số 0 ở đầu, ví dụ `001` tương ứng với `1`. Đường dẫn không tồn tại trả `404` với trường `error` và thông báo `Không tìm thấy đường dẫn.`
 
 Ví dụ phản hồi của `GET /api/students/1`:
 
 ```json
 {
-  "student_id": 1,
+  "student_id": "B24DCCC281",
+  "academic_id": 1,
   "full_name": "Nguyễn Minh Anh",
   "major": "Công nghệ thông tin"
 }
 ```
 
-Khi hiển thị danh sách, Portal dùng `full_name` và `major`, đồng thời giữ `student_id` để gọi endpoint chi tiết khi chọn một sinh viên. Kiểm tra mã HTTP trước khi đọc dữ liệu sinh viên. Với `400` hoặc `404`, có thể hiển thị nội dung trường `error`.
+Khi hiển thị danh sách, Portal dùng `full_name` và `major`, đồng thời giữ `academic_id` để gọi endpoint chi tiết khi chọn một sinh viên. Kiểm tra mã HTTP trước khi đọc dữ liệu sinh viên. Với `400` hoặc `404`, có thể hiển thị nội dung trường `error`.
 
 Trong buổi demo trên cùng máy, backend của Portal có thể gọi địa chỉ loopback ở trên. Nếu mã JavaScript của Portal gọi trực tiếp từ một origin khác, ứng dụng hiện tại chưa cung cấp header CORS. Hai bên có thể dùng backend Portal làm trung gian hoặc thống nhất cấu hình CORS khi tích hợp. Nếu chạy trên hai máy, hai bên cần thống nhất địa chỉ mạng và cấu hình lắng nghe vì `127.0.0.1` chỉ trỏ đến máy đang thực hiện yêu cầu.
 
@@ -51,7 +57,7 @@ Trong buổi demo trên cùng máy, backend của Portal có thể gọi địa 
 | URL | Kết quả mong đợi |
 | --- | --- |
 | `http://127.0.0.1:5001/api/students` | `200 OK`, mảng gồm 10 đối tượng |
-| `http://127.0.0.1:5001/api/students/1` | `200 OK`, đối tượng có `student_id` bằng 1 và tên đúng dấu |
+| `http://127.0.0.1:5001/api/students/1` | `200 OK`, đối tượng có `academic_id` bằng 1 và `student_id` bằng `B24DCCC281` và tên đúng dấu |
 | `http://127.0.0.1:5001/api/students/abc` | `400 Bad Request`, JSON có trường `error` báo ID sai định dạng |
 | `http://127.0.0.1:5001/api/students/999` | `404 Not Found`, JSON có trường `error` báo thiếu bản ghi |
 

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Danh sách sinh viên</h1>
+<form class="search" method="get" action="{{ url_for('index') }}" role="search">
+  <label for="q">Tìm theo họ tên hoặc mã sinh viên</label>
+  <div class="search-controls">
+    <input type="search" name="q" id="q" value="{{ query }}" placeholder="Nhập họ tên hoặc mã">
+    <button type="submit">Tìm kiếm</button>
+    {% if query %}<a href="{{ url_for('index') }}">Xóa tìm kiếm</a>{% endif %}
+  </div>
+</form>
+{% if error %}
+<p class="notice" role="alert">{{ error }}</p>
+{% else %}
+{% if mapping_error %}<p class="notice" role="alert">{{ mapping_error }}</p>{% endif %}
+{% if rows %}
+<div class="panel">
+  <table>
+    <thead><tr><th scope="col">Mã sinh viên / ID học tập</th><th scope="col">Họ và tên</th><th scope="col">Ngành học</th><th scope="col">Thao tác</th></tr></thead>
+    <tbody>
+    {% for student in rows %}
+      <tr>
+        <td data-label="Mã / ID">{{ student.code or student.academic_id }}</td>
+        <td data-label="Họ và tên">{{ student.full_name }}</td>
+        <td data-label="Ngành học">{{ student.major }}</td>
+        <td><a href="{{ url_for('student_detail', student_id=student.academic_id) }}" aria-label="Xem chi tiết {{ student.full_name }}">Xem chi tiết</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="notice">{{ "Không tìm thấy sinh viên phù hợp." if query else "Danh sách sinh viên đang trống." }}</p>
+{% endif %}
+{% endif %}
+{% endblock %}

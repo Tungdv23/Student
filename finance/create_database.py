@@ -1,13 +1,17 @@
+from contextlib import closing
+from pathlib import Path
 import sqlite3
-#connect database
-conn = sqlite3.connect("database/finance.db")
 
-#thuc thi sql
-with open("database/init.sql", "r", encoding="utf-8") as file:
-    conn.executescript(file.read())
-conn.commit()
-conn.close()
 
-print("database thanh cong")
+DATABASE_DIR = Path(__file__).resolve().parent / "database"
 
-#python create_database.py
+
+def main():
+    seed_sql = (DATABASE_DIR / "init.sql").read_text(encoding="utf-8")
+    with closing(sqlite3.connect(DATABASE_DIR / "finance.db")) as connection:
+        connection.executescript(seed_sql)
+    print("Finance seed data is ready.")
+
+
+if __name__ == "__main__":
+    main()

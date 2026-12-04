@@ -29,3 +29,5 @@ Khi demo trên Postman, có thể chụp vùng hiển thị URL, mã HTTP và JS
 ## Kết luận
 
 Academic API đáp ứng các yêu cầu đã nêu cho phần Academic của đề tài 04, gồm Flask, SQLite với 10 sinh viên giả lập, hai endpoint GET, JSON, mã lỗi 400 và 404, và cổng 5001. Hợp đồng API và quy trình chạy thử nằm trong README để người phụ trách Portal sử dụng khi tích hợp.
+
+Cập nhật CV3. Academic bổ sung `academic_id` dạng số và trả `student_id` là mã chung dạng chuỗi cho cả 10 hồ sơ seed. Finance có bản ghi học phí cho cả 10 mã seed. SQLite tiếp tục lưu khóa chính dạng số.
